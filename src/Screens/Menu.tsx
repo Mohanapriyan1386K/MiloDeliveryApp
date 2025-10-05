@@ -1,15 +1,41 @@
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Image, TouchableOpacity } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  Image,
+  TouchableOpacity,
+  Alert,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomHeader from '../CoustomComponent/CustomHeader';
-import { imagesConstent, foodData } from '../Utility/Constents';
+import {
+  imagesConstent,
+  foodData,
+  FlatListData,
+  restaurants,
+} from '../Utility/Constents';
 import CustomSearchBox from '../CoustomComponent/CustomSearchBox';
 import { useFormik } from 'formik';
 import CustomButton from '../CoustomComponent/CustomButton';
+import CustomFlatList from '../CoustomComponent/CustomFlatList';
+import HorizontalMenu from '../CoustomComponent/HorizontalMenu';
+import HeaderRow from '../CoustomComponent/HeaderRow';
+import { useNavigation } from '@react-navigation/native';
+import { RootStackParamList } from './Type';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import CustomModal from '../CoustomComponent/CustomModal';
 
-export default function Menu() {
-   const [selectedId, setSelectedId] = useState('1')
+type HomeProps = NativeStackScreenProps<RootStackParamList, 'Menu'>;
+export default function Menu({ navigation }: HomeProps) {
+  const [selectedId, setSelectedId] = useState('1');
+  const [showOffer, setShowOffer] = useState(false);
   const defaultValues = { search: '' };
+
+  useEffect(() => {
+    setTimeout(() => setShowOffer(true), 1000); // show after 1 sec
+  }, []);
 
   const formik = useFormik({
     initialValues: defaultValues,
@@ -17,6 +43,14 @@ export default function Menu() {
   });
 
   const { values, setFieldValue } = formik;
+  function handleNavigate(data: any) {
+    navigation.navigate('ResturntDeatilas', { data }); // You can also pass data if needed
+  }
+
+  function handleNavigtessearch() {
+    navigation.navigate('Search');
+  }
+
   return (
     <SafeAreaView style={styles.container}>
       <CustomHeader
@@ -30,8 +64,8 @@ export default function Menu() {
         cartImage={imagesConstent.AddToCart}
         headerText="DELIVERY TO"
       />
-      <View style={{marginTop: 20 }}>
-        <Text style={{ fontFamily: 'Poppins-Black',paddingHorizontal:20}}>
+      <View style={{ marginTop: 20 }}>
+        <Text style={{ fontFamily: 'Poppins-Black', paddingHorizontal: 20 }}>
           HI MOHANPRIYAN ,{' '}
           <Text style={{ fontFamily: 'Anton-Regular' }}>Good Afternoon</Text>
         </Text>
@@ -43,60 +77,44 @@ export default function Menu() {
             clearImage={imagesConstent.Clear}
             onClear={() => setFieldValue('search', '')}
             placeholder="Seacrch dishes, rdeedesturant"
+            onpress={handleNavigtessearch}
           />
         </View>
-        <View
-          style={{
-            display: 'flex',
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            paddingHorizontal:20
-          }}
-        >
-          <Text
-            style={{
-              fontSize: 20,
-              fontFamily: 'Poppins-ExtraBoldItalic',
-              color: 'gray',
-            }}
-          >
-            All Catagrios
-          </Text>
-          <CustomButton
-            title="See All"
-            variant="text"
-            textStyle={{ color: 'gray' }}
-          />
-        </View>
+        <HeaderRow
+          buttonText="See All"
+          imageSource={imagesConstent.RightBack}
+          title="Sea All Categories"
+        />
         <View>
-            <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={styles.scrollContainer}
-    >
-      {foodData.map((item, index) => (
-        <TouchableOpacity
-          key={item.id}
-          activeOpacity={0.7} // touch opacity
-          onPress={() => setSelectedId(item.id)}
-        >
-          <View
-            style={[
-              styles.itemContainer,
-              { backgroundColor: selectedId === item.id ? '#ffd90091' : '#fff' }, // highlight selected
-            ]}
-          >
-            <Image source={item.image} style={styles.image} />
-            <Text style={[styles.text, { color: selectedId === item.id ? '#000' : '#000' }]}>
-              {item.name}
-            </Text>
-          </View>
-        </TouchableOpacity>
-      ))}
-    </ScrollView>
+          <HorizontalMenu
+            data={foodData}
+            selectedId={selectedId}
+            onSelect={id => setSelectedId(id)}
+            selectColor="#ffd27c"
+          />
         </View>
+        <HeaderRow
+          buttonText="See All"
+          imageSource={imagesConstent.RightBack}
+          title="Sea All Resturant"
+        />
+        <CustomFlatList
+          ratingIcon={imagesConstent.Rating}
+          data={restaurants}
+          shipIcon={imagesConstent.Delivery}
+          timeIcon={imagesConstent.Clock}
+          onPressItem={data => {
+            handleNavigate(data);
+          }}
+        />
       </View>
+      <CustomModal
+        visible={showOffer}
+        onClose={() => setShowOffer(false)}
+        title="Hurry Offers!"
+        message="Flat 30% OFF on all burgers today only."
+        Codes="#9C8H99"
+      />
     </SafeAreaView>
   );
 }
@@ -116,39 +134,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 10,
-  },
-scrollContainer: {
-    paddingHorizontal: 10,
-    height:100,
-    alignItems: 'center',
-  },
-  itemContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 15,
-    paddingVertical: 8,
-    marginRight: 10,
-    borderRadius: 50,
-    elevation: 5,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-  },
-  image: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
-    marginRight: 10,
-    elevation: 10,
-    shadowColor: '#000',
-
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 3,
-  },
-  text: {
-    fontSize: 16,
-    fontWeight: 'bold',
   },
 });

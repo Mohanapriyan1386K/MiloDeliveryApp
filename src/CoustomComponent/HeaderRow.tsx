@@ -1,12 +1,21 @@
 import React from "react";
-import { View, Text, Image, StyleSheet, ImageSourcePropType } from "react-native";
-import CustomButton from "./CustomButton"; // your button component
+import {
+  View,
+  Text,
+  Image,
+  StyleSheet,
+  ImageSourcePropType,
+  ViewStyle,
+  TextStyle,
+} from 'react-native';
+import CustomButton from './CustomButton'; // your button component
 
 interface HeaderRowProps {
-  title: string;
-  buttonText: string;
+  title?: string;
+  buttonText?: string;
   onButtonPress?: () => void;
-  imageSource: ImageSourcePropType;
+  imageSource?: ImageSourcePropType;
+  headerstyle?: TextStyle;
 }
 
 const HeaderRow: React.FC<HeaderRowProps> = ({
@@ -14,17 +23,18 @@ const HeaderRow: React.FC<HeaderRowProps> = ({
   buttonText,
   onButtonPress,
   imageSource,
+  headerstyle,
 }) => {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>{title}</Text>
+      <Text style={[styles.title, headerstyle]}>{title}</Text>
       <View style={styles.rightSection}>
         <CustomButton
           title={buttonText}
           variant="text"
           onPress={onButtonPress}
           containerStyle={{ paddingRight: 0 }}
-          textStyle={{ color: "gray" }}
+          textStyle={{ color: 'gray' }}
         />
         <Image source={imageSource} style={styles.icon} />
       </View>
@@ -34,20 +44,20 @@ const HeaderRow: React.FC<HeaderRowProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    display: 'flex',
+    paddingHorizontal: 10,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   title: {
-    fontSize: 20,
-    fontFamily: "Poppins-ExtraBoldItalic",
-    color: "gray",
+    fontSize: 15,
+    fontFamily: 'Poppins-ExtraBoldItalic',
+    color: 'gray',
   },
   rightSection: {
-    flexDirection: "row",
-    alignItems: "center",
-    
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   icon: {
     width: 30,

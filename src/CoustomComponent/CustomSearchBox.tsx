@@ -18,10 +18,11 @@ interface CustomSearchBoxProps {
   containerStyle?: ViewStyle;
   inputStyle?: TextStyle;
   searchImage?: ImageSourcePropType; // Search icon as image
-  clearImage?: ImageSourcePropType;  // Clear icon as image
+  clearImage?: ImageSourcePropType; // Clear icon as image
   showClearButton?: boolean;
   onClear?: () => void;
   inputProps?: any; // Any other TextInput props
+  onpress?: () => void;
 }
 
 const CustomSearchBox: React.FC<CustomSearchBoxProps> = ({
@@ -35,20 +36,28 @@ const CustomSearchBox: React.FC<CustomSearchBoxProps> = ({
   showClearButton = true,
   onClear,
   inputProps,
+  onpress,
 }) => {
   return (
     <View style={[styles.container, containerStyle]}>
       {/* Search Image */}
       <TouchableOpacity>
-        {searchImage && <Image source={searchImage} style={styles.icon} resizeMode="contain" />}
+        {searchImage && (
+          <Image
+            source={searchImage}
+            style={styles.icon}
+            resizeMode="contain"
+          />
+        )}
       </TouchableOpacity>
 
       {/* Text Input */}
       <TextInput
         style={[styles.input, inputStyle]}
         placeholder={placeholder}
-        placeholderTextColor="#b6afafff" 
+        placeholderTextColor="#b6afafff"
         value={value}
+        onFocus={onpress}
         onChangeText={onChangeText}
         {...inputProps}
       />

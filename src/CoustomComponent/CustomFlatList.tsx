@@ -75,55 +75,56 @@ const CustomFlatList: React.FC<CustomFlatListProps> = ({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
     borderRadius: 12,
     marginBottom: 15,
-    shadowColor: "#000",
+    shadowColor: '#000',
     shadowOpacity: 0.1,
     shadowRadius: 6,
     elevation: 4,
     marginHorizontal: 15,
   },
   image: {
-    width: "100%",
+    width: '100%',
     height: 180,
     borderTopLeftRadius: 12,
     borderTopRightRadius: 12,
+    objectFit: 'cover',
   },
   info: {
     padding: 12,
   },
   title: {
     fontSize: 16,
-    fontWeight: "bold",
+    fontWeight: 'bold',
     marginBottom: 3,
   },
   tags: {
-    color: "gray",
+    color: 'gray',
     fontSize: 12,
     marginBottom: 5,
   },
   row: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginTop: 4,
   },
   icon: {
     width: 16,
     height: 16,
-    resizeMode: "contain",
+    resizeMode: 'contain',
   },
   rating: {
     marginLeft: 4,
-    fontWeight: "600",
+    fontWeight: '600',
   },
   delivery: {
     marginLeft: 4,
-    color: "gray",
+    color: 'gray',
   },
   time: {
     marginLeft: 4,
-    color: "gray",
+    color: 'gray',
   },
 });
 

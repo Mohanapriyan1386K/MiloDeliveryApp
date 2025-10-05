@@ -16,6 +16,7 @@ interface CustomHeaderProps {
   onMenuPress?: () => void;
   menuImage?: ImageSourcePropType;
   cartImage?: ImageSourcePropType;
+  cartImage1?: ImageSourcePropType;
   headerText?: string;
   Secondrhead?: string;
 }
@@ -30,12 +31,15 @@ const CustomHeader: React.FC<CustomHeaderProps> = ({
   cartImage,
   headerText,
   Secondrhead,
+  cartImage1,
 }) => {
   return (
     <View style={styles.container}>
       {/* Left: Menu */}
       <TouchableOpacity onPress={onMenuPress} style={styles.leftContainer}>
-        <View style={{backgroundColor:"#ecf0f4",padding:10,borderRadius:50}}>
+        <View
+          style={{ backgroundColor: '#ecf0f4', padding: 10, borderRadius: 50 }}
+        >
           {menuImage && (
             <Image
               source={menuImage}
@@ -54,6 +58,7 @@ const CustomHeader: React.FC<CustomHeaderProps> = ({
       </View>
 
       {/* Right: Cart */}
+
       <TouchableOpacity onPress={onCartPress} style={styles.rightContainer}>
         {cartCount > 0 && (
           <View style={styles.badge}>
@@ -67,6 +72,17 @@ const CustomHeader: React.FC<CustomHeaderProps> = ({
             resizeMode="contain"
           />
         )}
+        <View
+          style={{ backgroundColor: '#ecf0f4', padding: 5, borderRadius: 50 }}
+        >
+          {cartImage1 && (
+            <Image
+              source={cartImage1}
+              style={styles.cartIcon1}
+              resizeMode="contain"
+            />
+          )}
+        </View>
       </TouchableOpacity>
     </View>
   );
@@ -75,7 +91,7 @@ const CustomHeader: React.FC<CustomHeaderProps> = ({
 const styles = StyleSheet.create({
   container: {
     height: 60,
-    paddingHorizontal: 10,
+
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -104,6 +120,14 @@ const styles = StyleSheet.create({
   cartIcon: {
     width: 35,
     height: 35,
+    padding: 5,
+    borderRadius: 50,
+  },
+  cartIcon1: {
+    width: 25,
+    height: 25,
+    padding: 5,
+    borderRadius: 50,
   },
   headerText: {
     color: 'orange',
@@ -118,6 +142,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '500',
     marginTop: 2,
+    color: 'gray',
   },
   badge: {
     position: 'absolute',
