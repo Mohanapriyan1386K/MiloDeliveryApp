@@ -6,6 +6,8 @@ import {
   StyleSheet,
   Image,
   ImageSourcePropType,
+  ViewStyle,
+  TextStyle,
 } from 'react-native';
 
 interface CustomHeaderProps {
@@ -19,6 +21,10 @@ interface CustomHeaderProps {
   cartImage1?: ImageSourcePropType;
   headerText?: string;
   Secondrhead?: string;
+  cartstyle?: ViewStyle;
+  MenuIcon?: ViewStyle;
+  rightText?: string;
+  righttextstyle?: TextStyle;
 }
 
 const CustomHeader: React.FC<CustomHeaderProps> = ({
@@ -32,14 +38,16 @@ const CustomHeader: React.FC<CustomHeaderProps> = ({
   headerText,
   Secondrhead,
   cartImage1,
+  cartstyle,
+  MenuIcon,
+  rightText,
+  righttextstyle,
 }) => {
   return (
     <View style={styles.container}>
       {/* Left: Menu */}
       <TouchableOpacity onPress={onMenuPress} style={styles.leftContainer}>
-        <View
-          style={{ backgroundColor: '#ecf0f4', padding: 10, borderRadius: 50 }}
-        >
+        <View style={[styles.menuIconCon, MenuIcon]}>
           {menuImage && (
             <Image
               source={menuImage}
@@ -59,7 +67,10 @@ const CustomHeader: React.FC<CustomHeaderProps> = ({
 
       {/* Right: Cart */}
 
-      <TouchableOpacity onPress={onCartPress} style={styles.rightContainer}>
+      <TouchableOpacity
+        onPress={onCartPress}
+        style={[styles.rightContainer, cartstyle]}
+      >
         {cartCount > 0 && (
           <View style={styles.badge}>
             <Text style={styles.badgeText}>{cartCount}</Text>
@@ -72,17 +83,21 @@ const CustomHeader: React.FC<CustomHeaderProps> = ({
             resizeMode="contain"
           />
         )}
-        <View
-          style={{ backgroundColor: '#ecf0f4', padding: 5, borderRadius: 50 }}
-        >
-          {cartImage1 && (
+
+        {cartImage1 && (
+          <View
+            style={{ backgroundColor: '#ecf0f4', padding: 5, borderRadius: 50 }}
+          >
             <Image
               source={cartImage1}
               style={styles.cartIcon1}
               resizeMode="contain"
             />
-          )}
-        </View>
+          </View>
+        )}
+        {rightText && (
+          <Text style={[styles.rightText, righttextstyle]}>{rightText}</Text>
+        )}
       </TouchableOpacity>
     </View>
   );
@@ -91,10 +106,14 @@ const CustomHeader: React.FC<CustomHeaderProps> = ({
 const styles = StyleSheet.create({
   container: {
     height: 60,
-
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  menuIconCon: {
+    backgroundColor: '#f4ececff',
+    padding: 10,
+    borderRadius: 50,
   },
   leftContainer: {
     width: 50,
@@ -158,6 +177,10 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 10,
     fontWeight: 'bold',
+  },
+  rightText: {
+    color: 'blue',
+    fontWeight: '700',
   },
 });
 

@@ -4,6 +4,10 @@ export type RootStackParamList = {
   Menu: any;
   ResturntDeatilas: any;
   Search: any;
+  Addtocart: any;
+  Payment: any;
+  AddNewCard: any;
+  Login: any;
 };
 
 export type MenuItem = {

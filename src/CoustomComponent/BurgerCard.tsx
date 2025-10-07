@@ -27,7 +27,7 @@ const BurgerCard: React.FC<BurgerCardProps> = ({ name, restaurant, price, imageU
 
 const styles = StyleSheet.create({
   card: {
-    width: 170,
+    width: 150,
     borderRadius: 12,
     backgroundColor: '#fff',
     elevation: 5,

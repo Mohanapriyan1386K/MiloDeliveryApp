@@ -10,6 +10,10 @@ export const imagesConstent = {
   Rating: require('../../assets/Icon/Png/star.png'),
   RightBack: require('../../assets/Icon/Png/back.png'),
   More: require('../../assets/Icon/Png/more.png'),
+  Backiconwhite: require('../../assets/Icon/Png/backIconWhite.png'),
+  cancel: require('../../assets/Icon/Png/multiply.png'),
+  mastercard: require('../../assets/Image/png/master.png'),
+  close: require('../../assets/Icon/Png/close.png'),
 };
 
 export const foodData = [
@@ -71,6 +75,7 @@ export const FlatListData = [
     delivery: 'Free',
     time: '20 min',
     tags: ['Burger', 'Chicken', 'Rice', 'Wings'],
+    price: 155,
   },
   {
     id: '2',
@@ -80,6 +85,7 @@ export const FlatListData = [
     delivery: 'Free',
     time: '25 min',
     tags: ['Pizza', 'Pasta', 'Drinks'],
+    price: 165,
   },
   {
     id: '3',
@@ -89,6 +95,7 @@ export const FlatListData = [
     delivery: 'Free',
     time: '15 min',
     tags: ['Salad', 'Veggie', 'Smoothies'],
+    price: 899,
   },
   {
     id: '4',
@@ -98,6 +105,7 @@ export const FlatListData = [
     delivery: 'Free',
     time: '30 min',
     tags: ['Indian', 'Curry', 'Rice'],
+    price: 898,
   },
   {
     id: '5',
@@ -107,6 +115,7 @@ export const FlatListData = [
     delivery: 'Free',
     time: '18 min',
     tags: ['Seafood', 'Fish', 'Prawns'],
+    price: 989,
   },
   {
     id: '6',
@@ -116,6 +125,7 @@ export const FlatListData = [
     delivery: 'Free',
     time: '22 min',
     tags: ['Noodles', 'Wraps', 'Fries'],
+    price: 895,
   },
   {
     id: '7',
@@ -125,6 +135,7 @@ export const FlatListData = [
     delivery: 'Free',
     time: '28 min',
     tags: ['Biryani', 'Chicken', 'Spicy'],
+    price: 989,
   },
   {
     id: '8',
@@ -134,6 +145,7 @@ export const FlatListData = [
     delivery: 'Free',
     time: '24 min',
     tags: ['Pasta', 'Pizza', 'Cheese'],
+    price: 979,
   },
   {
     id: '9',
@@ -143,6 +155,7 @@ export const FlatListData = [
     delivery: 'Free',
     time: '12 min',
     tags: ['Cakes', 'Ice Cream', 'Pastries'],
+    price: 789,
   },
   {
     id: '10',
@@ -152,6 +165,7 @@ export const FlatListData = [
     delivery: 'Free',
     time: '20 min',
     tags: ['Sushi', 'Ramen', 'Dimsum'],
+    price: 98,
   },
 ];
 

@@ -1,5 +1,5 @@
 import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Burger, RootStackParamList } from './Type';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -24,6 +24,15 @@ const ResturntDeatilas = ({ navigation, route }: HomeProps) => {
   function handleAdd(item: Burger): void {
     throw new Error('Function not implemented.');
   }
+
+  const [loading, setLoading] = useState(false);
+
+  // useEffect(() => {
+  //   setLoading(true);
+  //   setTimeout(() => {
+  //     setLoading(false);
+  //   }, 3000);
+  // }, []);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -52,10 +61,12 @@ const ResturntDeatilas = ({ navigation, route }: HomeProps) => {
         selectedId={selectedId}
         onSelect={id => setSelectedId(id)}
         selectColor="#f58d1d"
-        continerstyle={{marginBottom:110,height:100,marginTop:0}}
-        itemStyle={{height:50}}
+        continerstyle={{ marginBottom: 200, height: 100, marginTop: 0 }}
+        itemStyle={{ height: 50 }}
       />
-      <Text style={{fontSize:20,paddingHorizontal:20,marginTop:10}}>Burger(10)</Text>
+      <Text style={{ fontSize: 20, paddingHorizontal: 20, marginTop: 10 }}>
+        Burger(10)
+      </Text>
       <FlatList
         data={data.foods}
         keyExtractor={item => item.id.toString()}
@@ -67,12 +78,11 @@ const ResturntDeatilas = ({ navigation, route }: HomeProps) => {
             name={item.name}
             restaurant={item.restaurant}
             price={item.price}
-             imageUrl={item.image}
+            imageUrl={item.image}
             onAdd={() => handleAdd(item)}
           />
         )}
       />
-     
     </SafeAreaView>
   );
 };

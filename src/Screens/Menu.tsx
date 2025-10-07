@@ -26,22 +26,36 @@ import { useNavigation } from '@react-navigation/native';
 import { RootStackParamList } from './Type';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import CustomModal from '../CoustomComponent/CustomModal';
+import SidebarMenu from '../CoustomComponent/SidebarMenu';
+import Loader from '../CoustomComponent/Loader';
 
 type HomeProps = NativeStackScreenProps<RootStackParamList, 'Menu'>;
 export default function Menu({ navigation }: HomeProps) {
   const [selectedId, setSelectedId] = useState('1');
+  const [menuVisible, setMenuVisible] = useState(false);
   const [showOffer, setShowOffer] = useState(false);
   const defaultValues = { search: '' };
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     setTimeout(() => setShowOffer(true), 1000); // show after 1 sec
   }, []);
+
+  // useEffect(() => {
+  //   setLoading(true);
+  //   setTimeout(() => {
+  //     setLoading(false);
+  //   }, 3000);
+  // }, []);
 
   const formik = useFormik({
     initialValues: defaultValues,
     onSubmit: () => {},
   });
 
+  function handlenavigateAddtocart() {
+    navigation.navigate('Addtocart');
+  }
   const { values, setFieldValue } = formik;
   function handleNavigate(data: any) {
     navigation.navigate('ResturntDeatilas', { data }); // You can also pass data if needed
@@ -50,16 +64,24 @@ export default function Menu({ navigation }: HomeProps) {
   function handleNavigtessearch() {
     navigation.navigate('Search');
   }
+  const handleMenuPress = () => {
+    console.log('Menu pressed'); // your callback
+    setMenuVisible(true); // show sidebar
+  };
 
   return (
     <SafeAreaView style={styles.container}>
+      <SidebarMenu
+        visible={menuVisible}
+        onClose={() => setMenuVisible(false)}
+      />
       <CustomHeader
         location="SNS KALVI NAGAR COIMBATORE"
         // Secondrhead='SEARCH'
         cartCount={3}
-        onMenuPress={() => console.log('Menu pressed')}
+        onMenuPress={handleMenuPress}
         onLocationPress={() => console.log('Location pressed')}
-        onCartPress={() => console.log('Cart pressed')}
+        onCartPress={handlenavigateAddtocart}
         menuImage={imagesConstent.MenuIcon}
         cartImage={imagesConstent.AddToCart}
         headerText="DELIVERY TO"
@@ -115,6 +137,7 @@ export default function Menu({ navigation }: HomeProps) {
         message="Flat 30% OFF on all burgers today only."
         Codes="#9C8H99"
       />
+      <Loader visible={loading} message="Loading data..." />
     </SafeAreaView>
   );
 }
